@@ -2,11 +2,11 @@
 
 **Sprache:** Deutsch | [English](RELEASE_NOTES.en.md)
 
-**Stand:** 29.11.2026. Dies ist die vorbereitete Release-Einordnung; mit dieser Dokumentation wurden kein Tag und kein GitHub-Release erstellt.
+**Stand:** 29.11.2026. Mit diesem Tag wird die Einordnung veröffentlicht; bestehende Tags und Releases bleiben unverändert.
 
-## Geplantes Release: `v0.17.0-rel`
+## Finales Release: `v0.17.0-rel`
 
-`v0.17.0-rel` ist als finales Release auf Basis von `v0.17.0-rc1` geplant. Der aktuelle Stand ist `0.17.0` (`app/.version`). Für das geplante Finale sind außerdem die folgenden Punkte aus dem Abschnitt „Noch nicht veröffentlicht“ (`Unreleased`) der [deutschen CHANGELOG](CHANGELOG.de.md) vorgesehen:
+`v0.17.0-rel` ist das finale Release auf Basis von `v0.17.0-rc1`. Der Stand ist `0.17.0` (`app/.version`). Zusätzlich enthält dieser Stand die folgenden Punkte aus dem Abschnitt "Noch nicht veröffentlicht" (`Unreleased`) der [deutschen CHANGELOG](CHANGELOG.de.md):
 
 - Schließen von Zombie-Verbindungen [#700](https://github.com/s-allius/tsun-gen3-proxy/issues/700)
 - Alle 3 Stunden eine erneute Synchronisierung mit der TSUN Cloud [#685](https://github.com/s-allius/tsun-gen3-proxy/issues/685)
@@ -19,8 +19,8 @@
 
 Das vorhandene Release und Tag [`v0.1.0`](https://github.com/Ebenhoeh80/tsun-gen3-proxy/releases/tag/v0.1.0) bleibt aus Gründen der Historie erhalten. Es wurde am 21.11.2026 veröffentlicht, verweist aber auf den historischen Upstream-Commit [`d5561d3`](https://github.com/Ebenhoeh80/tsun-gen3-proxy/commit/d5561d393ac84b2df761accee341c08dcc00990f) vom 06.10.2023. Seine Beschreibung bezieht sich auf eine HACS-Integration unter `custom_components/tsun/`, die in diesem Fork nicht existiert.
 
-`v0.1.0` ist daher **nicht** der aktuelle Stand des Projekts und nicht mit dem geplanten finalen `v0.17.0-rel` gleichzusetzen. Maßgeblich sind `0.17.0`, `v0.17.0-rc1` und die oben genannten, im CHANGELOG belegten Änderungen.
+`v0.1.0` ist daher **nicht** der aktuelle Stand des Projekts und nicht mit dem finalen `v0.17.0-rel` gleichzusetzen. Maßgeblich sind `0.17.0`, `v0.17.0-rc1` und die oben genannten, im CHANGELOG belegten Änderungen.
 
-## Status
+## Veröffentlichung und Nebenwirkungen
 
-Es wurde bewusst kein Tag `v0.17.0-rel` erstellt oder verschoben. Ein solches Tag würde laut `.github/workflows/build-sign-addon.yml` einen Image-Build, die Signatur und einen Pull Request in `s-allius/ha-addons` auslösen. Die Veröffentlichung bleibt ein separater Schritt.
+Der Tag `v0.17.0-rel` wird auf dem Stand `97b3b90` veröffentlicht; bestehende Tags, insbesondere `v0.1.0` und `v0.17.0-rc1`, bleiben unverändert, es gibt kein Force-Push. Laut `.github/workflows/build-sign-addon.yml` löst der Tag einen Image-Build, die Signatur und einen Pull Request in `s-allius/ha-addons` aus. Das ist eine erwartete Folge des Tags, keine Änderung an Upstream-Einstellungen durch diesen Release. Kein HACS-/HA-/Hardware-Write in diesem Projekt.
