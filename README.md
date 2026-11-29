@@ -20,6 +20,14 @@
     <a href="https://sonarcloud.io/component_measures?id=s-allius_tsun-gen3-proxy&metric=coverage"><img alt="Test coverage in percent" src="https://sonarcloud.io/api/project_badges/measure?project=s-allius_tsun-gen3-proxy&metric=coverage"></a>
 </p>
 
+## Release status (2026-11-29)
+
+The existing [`v0.1.0` release](https://github.com/Ebenhoeh80/tsun-gen3-proxy/releases/tag/v0.1.0) is retained for historical reasons, but it is **not** the current state of this fork. It was published on 2026-11-21 and points to the historical upstream commit [`d5561d3`](https://github.com/Ebenhoeh80/tsun-gen3-proxy/commit/d5561d393ac84b2df761accee341c08dcc00990f) from 2023-10-06; its description refers to a Home Assistant/HACS integration under `custom_components/tsun/`, which does not exist here.
+
+The current version is `0.17.0`. The planned final release is `v0.17.0-rel`, based on `v0.17.0-rc1` plus the changes listed under [Unreleased](CHANGELOG.md#unreleased). No `v0.17.0-rel` tag or release has been created by this documentation update. See [RELEASE_NOTES.en.md](RELEASE_NOTES.en.md) for details.
+
+**Language:** English | [Deutsch](README.de.md)
+
 # Overview
 
 This proxy enables a reliable connection between TSUN third generation devices and an MQTT broker. With the proxy, you can easily retrieve real-time values such as power, current and daily energy from inverters and energy storage systems and integrate them into typical home automations. This works even without an internet connection. The optional connection to the TSUN Cloud can be disabled!
