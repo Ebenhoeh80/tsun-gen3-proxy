@@ -21,6 +21,10 @@ Das vorhandene Release und Tag [`v0.1.0`](https://github.com/Ebenhoeh80/tsun-gen
 
 `v0.1.0` ist daher **nicht** der aktuelle Stand des Projekts und nicht mit dem finalen `v0.17.0-rel` gleichzusetzen. Maßgeblich sind `0.17.0`, `v0.17.0-rc1` und die oben genannten, im CHANGELOG belegten Änderungen.
 
+## Prüfstand
+
+Diese Veröffentlichung ändert ausschließlich Dokumentation; der Code-Stand bleibt `0.17.0`. `git diff --check` ist sauber. `pytest app` meldete unter Windows neun umgebungsbedingte Fehler (Pfadvergleiche, `ProactorEventLoop`, externer Mosquitto-Test, unveränderbares `nt.DirEntry` unter Python 3.15); keine betroffene Datei ist Python-Code aus dieser Änderung. Ein vollständig grüner Testlauf liegt nicht vor.
+
 ## Veröffentlichung und Nebenwirkungen
 
 Der Tag `v0.17.0-rel` wird auf dem Stand `97b3b90` veröffentlicht; bestehende Tags, insbesondere `v0.1.0` und `v0.17.0-rc1`, bleiben unverändert, es gibt kein Force-Push. Laut `.github/workflows/build-sign-addon.yml` löst der Tag einen Image-Build, die Signatur und einen Pull Request in `s-allius/ha-addons` aus. Das ist eine erwartete Folge des Tags, keine Änderung an Upstream-Einstellungen durch diesen Release. Kein HACS-/HA-/Hardware-Write in diesem Projekt.

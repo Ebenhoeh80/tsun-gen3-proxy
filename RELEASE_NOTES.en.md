@@ -21,6 +21,10 @@ The existing release and tag [`v0.1.0`](https://github.com/Ebenhoeh80/tsun-gen3-
 
 `v0.1.0` is therefore **not** the current state of the project and must not be equated with the final `v0.17.0-rel`. The relevant references are `0.17.0`, `v0.17.0-rc1` and the changes documented in the changelog above.
 
+## Verification
+
+This release changes documentation only; the code state remains `0.17.0`. `git diff --check` is clean. `pytest app` reported nine environment-related errors on Windows (path comparisons, `ProactorEventLoop`, an external Mosquitto test, immutable `nt.DirEntry` under Python 3.15); none of the affected files is Python code changed here. A fully green test run is not available.
+
 ## Publication and side effects
 
 The `v0.17.0-rel` tag is published at commit `97b3b90`; existing tags, especially `v0.1.0` and `v0.17.0-rc1`, remain unchanged and there is no force-push. According to `.github/workflows/build-sign-addon.yml`, the tag triggers an image build, image signing and a pull request in `s-allius/ha-addons`. That is an expected consequence of tagging, not a change to upstream settings made by this release. No HACS/HA/hardware write in this project.
