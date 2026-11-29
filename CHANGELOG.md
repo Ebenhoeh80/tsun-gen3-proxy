@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+**Language:** English | [Deutsch](CHANGELOG.de.md)
+
+## [Release status clarification] - 2026-11-29
+
+The existing release and tag [`v0.1.0`](https://github.com/Ebenhoeh80/tsun-gen3-proxy/releases/tag/v0.1.0) is retained for historical reasons. It is **not** the current state of this fork: it was published on 2026-11-21 but points to the historical upstream commit [`d5561d3`](https://github.com/Ebenhoeh80/tsun-gen3-proxy/commit/d5561d393ac84b2df761accee341c08dcc00990f) from 2023-10-06. Its description refers to a Home Assistant/HACS integration under `custom_components/tsun/`, which does not exist in this fork.
+
+The current version is `0.17.0` (`app/.version`). The planned final release is `v0.17.0-rel`, based on `v0.17.0-rc1` plus the following items from the still unreleased changes:
+
+- Close zombie connections [#700](https://github.com/s-allius/tsun-gen3-proxy/issues/700)
+- Initiate a resync every 3 hours to the TSUN cloud [#685](https://github.com/s-allius/tsun-gen3-proxy/issues/685)
+- Client Mode: reconnect to the device after connection timeouts [#692](https://github.com/s-allius/tsun-gen3-proxy/issues/692)
+- Client Mode: reconnect to the device after connection reset [#688](https://github.com/s-allius/tsun-gen3-proxy/issues/688)
+- TSUN MP3000 support [#652](https://github.com/s-allius/tsun-gen3-proxy/issues/652)
+- Fix regular CRC errors for MODBUS responses [#645](https://github.com/s-allius/tsun-gen3-proxy/issues/645)
+
+No `v0.17.0-rel` tag or release was created by this documentation update. See [RELEASE_NOTES.en.md](RELEASE_NOTES.en.md) for the prepared release notes.
+
 ## [Unreleased]
 
 ### Added
