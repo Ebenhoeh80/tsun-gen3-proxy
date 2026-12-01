@@ -1,6 +1,6 @@
 # Release Notes
 
-**Language:** English | [Deutsch](RELEASE_NOTES.md)
+**Language:** English | [Deutsch](RELEASE_NOTES.de.md)
 
 **As of:** 2026-11-29. This release publishes the assessment; existing tags and releases remain unchanged.
 
