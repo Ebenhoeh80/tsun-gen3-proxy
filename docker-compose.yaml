@@ -77,7 +77,9 @@ services:
       - ${DNS2:-4.4.4.4}
     ports: 
       - 5005:5005
-      - 8127:8127
+      # The dashboard has no authentication. Bind it to localhost only; use an SSH
+      # tunnel or an authenticated reverse proxy for remote access.
+      - 127.0.0.1:8127:8127
       - 10000:10000
     volumes:
       - ${PROJECT_DIR:-./}tsun-proxy/log:/home/tsun-proxy/log 

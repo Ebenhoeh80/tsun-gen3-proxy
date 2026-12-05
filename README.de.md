@@ -86,6 +86,20 @@ Wenn du Pi-hole verwendest, kannst du den Host-Eintrag auch dort speichern.
   - Zugriffssteuerung über `AT-Befehle`
   - Läuft in einem nicht-root-Docker-Container
 
+## Sicherheit des Web-Dashboards
+
+Das Web-Dashboard **hat keine Authentifizierung**. Es listet und liefert aktuelle Logdateien,
+zeigt Verbindungsdaten (Geräte- und Cloud-IP-Adressen, Seriennummern) und bietet Aktionen zum
+Löschen von Logdateien. Im Docker-Betrieb lauscht die App im Container auf `0.0.0.0:8127`;
+`docker-compose.yaml` veröffentlicht diesen Port nur noch auf `127.0.0.1`.
+
+- Veröffentliche Port `8127` nicht ins Internet und nicht in ein unsicheres Netz.
+- Behalte bei `docker-compose.yaml` das Mapping `127.0.0.1:8127:8127` bei.
+- Für den Fernzugriff nutze einen SSH-Tunnel (`ssh -L 8127:127.0.0.1:8127 user@host`) oder
+  einen Reverse Proxy, der eine Authentifizierung erzwingt.
+- Die Home-Assistant-App ist nicht betroffen: Sie nutzt Ingress, die Anmeldung übernimmt
+  Home Assistant. Die Wechselrichter-Ports `5005` und `10000` müssen erreichbar bleiben.
+
 ## Home-Assistant-Screenshots
 
 Hier findest du einige Screenshots, wie der Wechselrichter in Home Assistant angezeigt wird:

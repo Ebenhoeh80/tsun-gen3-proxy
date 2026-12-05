@@ -101,7 +101,7 @@ async def send(file):
 @web.route('/del-file/<file>', methods=['DELETE'])
 async def delete(file):
     try:
-        os.remove(Config.get_log_path() + secure_filename(file))
+        os.remove(os.path.join(Config.get_log_path(), secure_filename(file)))
     except OSError:
         return 'File not found', 404
     return '', 204
@@ -110,7 +110,7 @@ async def delete(file):
 @web.route('/del-older-files/<file>', methods=['DELETE'])
 async def delete_older_files(file):
     try:
-        file_path = Config.get_log_path() + secure_filename(file)
+        file_path = os.path.join(Config.get_log_path(), secure_filename(file))
         created = _get_creation_time(file_path)
         os.remove(file_path)
         with os.scandir(Config.get_log_path()) as it:

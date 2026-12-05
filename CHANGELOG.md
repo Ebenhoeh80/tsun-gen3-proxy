@@ -24,6 +24,14 @@ No `v0.17.0-rel` tag or release was created by this documentation update. See [R
 
 ## [Unreleased]
 
+### Security
+
+- Hardened the unauthenticated web dashboard: `docker-compose.yaml` now publishes port `8127` on `127.0.0.1` only instead of all interfaces. The Home Assistant app uses ingress and is not affected.
+- Replaced the hard-coded Quart `secret_key` with the optional `TSUN_SECRET_KEY` environment variable, falling back to a random key per start.
+- Use `os.path.join()` instead of string concatenation when building log file paths.
+- Documented the dashboard exposure and safe remote-access options in `README.md` and `README.de.md`.
+- Added `SECURITY.md` and `SECURITY.de.md` with private vulnerability reporting, scope and the known dashboard exposure.
+
 ### Added
 
 - Close zombie connections [#700](https://github.com/s-allius/tsun-gen3-proxy/issues/700)
