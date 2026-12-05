@@ -4,6 +4,7 @@ from logging import config  # noqa F401
 import asyncio
 from asyncio import StreamReader, StreamWriter
 import os
+import secrets
 import sys
 import argparse
 from pathlib import Path
@@ -273,7 +274,7 @@ app = Quart(__name__,
             template_folder='web/templates',
             static_folder='web/static')
 
-app.secret_key = 'JKLdks.dajlKKKdladkflKwolafallsdfl'
+app.secret_key = os.environ.get('TSUN_SECRET_KEY') or secrets.token_hex(32)
 app.jinja_env.globals.update(url_for=url_for)
 app.background_tasks = set()
 

@@ -87,6 +87,20 @@ If you use a Pi-hole, you can also store the host entry in the Pi-hole.
   - control access via `AT-commands`
   - Runs in a non-root Docker Container
 
+## Web dashboard security
+
+The web dashboard **has no authentication**. It lists and serves recent log files, shows
+connection data (device and cloud IP addresses, serial numbers) and offers actions that
+delete log files. In the Docker setup the app listens on `0.0.0.0:8127` inside the
+container; `docker-compose.yaml` publishes that port on `127.0.0.1` only.
+
+- Do not publish port `8127` to the internet or to an untrusted network.
+- Keep the `127.0.0.1:8127:8127` mapping when you use `docker-compose.yaml`.
+- For remote access, use an SSH tunnel (`ssh -L 8127:127.0.0.1:8127 user@host`) or a
+  reverse proxy that enforces authentication.
+- The Home Assistant app is not affected: it uses ingress, so Home Assistant handles
+  authentication. The inverter ports `5005` and `10000` must stay reachable.
+
 ## Home Assistant Screenshots
 
 Here are some screenshots of how the inverter is displayed in the Home Assistant:
