@@ -30,6 +30,7 @@ Durch diese Dokumentationsänderung wurden kein Tag und kein Release `v0.17.0-re
 - Hartkodierten Quart-`secret_key` durch die optionale Umgebungsvariable `TSUN_SECRET_KEY` ersetzt; ohne gesetzte Variable wird pro Start ein zufälliger Schlüssel erzeugt.
 - Beim Aufbau von Logdateipfaden `os.path.join()` statt String-Verkettung verwenden.
 - Exposition des Dashboards und sichere Fernzugriffsoptionen in `README.md` und `README.de.md` dokumentiert.
+- `SECURITY.md` und `SECURITY.de.md` mit vertraulicher Meldung, Geltungsbereich und der bekannten Dashboard-Exposition ergänzt.
 
 ### Neu
 

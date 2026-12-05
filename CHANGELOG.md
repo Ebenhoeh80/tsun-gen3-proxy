@@ -30,6 +30,7 @@ No `v0.17.0-rel` tag or release was created by this documentation update. See [R
 - Replaced the hard-coded Quart `secret_key` with the optional `TSUN_SECRET_KEY` environment variable, falling back to a random key per start.
 - Use `os.path.join()` instead of string concatenation when building log file paths.
 - Documented the dashboard exposure and safe remote-access options in `README.md` and `README.de.md`.
+- Added `SECURITY.md` and `SECURITY.de.md` with private vulnerability reporting, scope and the known dashboard exposure.
 
 ### Added
 
