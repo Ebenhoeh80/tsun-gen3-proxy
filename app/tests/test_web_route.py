@@ -4,7 +4,7 @@ import asyncio
 import logging
 import os, errno
 import datetime
-from os import DirEntry, stat_result
+from types import SimpleNamespace
 from mock import patch, call, MagicMock, AsyncMock, mock_open
 
 from server import app as my_app
@@ -861,25 +861,31 @@ async def test_file_fetch(client, config_conn, monkeypatch):
     _ = config_conn
     assert Config.log_path == 'app/tests/log/'
     def my_stat1(*arg):
-        stat = stat_result
-        stat.st_size = 20
-        stat.st_birthtime = datetime.datetime(2024, 1, 31, 10, 30, 15)
-        stat.st_mtime = datetime.datetime(2024, 1, 1, 1, 30, 15).timestamp()
-        return stat
+        return SimpleNamespace(
+            st_size=20,
+            st_birthtime=datetime.datetime(2024, 1, 31, 10, 30, 15),
+            st_mtime=datetime.datetime(2024, 1, 1, 1, 30, 15).timestamp(),
+        )
 
-    monkeypatch.setattr(DirEntry, "stat", my_stat1)
+    entry = SimpleNamespace(
+        name='test.txt',
+        path='app/tests/log/test.txt',
+        is_file=lambda: True,
+        stat=my_stat1,
+    )
+    scan = MagicMock()
+    scan.__enter__.return_value = [entry]
+    monkeypatch.setattr(os, 'scandir', lambda *args: scan)
     response = await client.get('/file-fetch')
     assert response.status_code == 200
 
-
     def my_stat2(*arg):
-        stat = stat_result
-        stat.st_size = 20
-        stat.st_mtime = datetime.datetime(2024, 1, 1, 1, 30, 15).timestamp()
-        return stat
+        return SimpleNamespace(
+            st_size=20,
+            st_mtime=datetime.datetime(2024, 1, 1, 1, 30, 15).timestamp(),
+        )
 
-    monkeypatch.setattr(DirEntry, "stat", my_stat2)
-    monkeypatch.delattr(stat_result, "st_birthtime")
+    entry.stat = my_stat2
     response = await client.get('/file-fetch')
     assert response.status_code == 200
     assert b'<h4>test.txt</h4>' in await response.data
